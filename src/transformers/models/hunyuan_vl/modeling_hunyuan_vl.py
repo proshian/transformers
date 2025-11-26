@@ -1002,7 +1002,7 @@ class HunYuanVLForConditionalGeneration(HunYuanVLPreTrainedModel, GenerationMixi
         inputs_embeds = self.model.embed_tokens(input_ids)
 
         if self.vit is not None and pixel_values is not None:
-            pixel_values = pixel_values.to(torch.bfloat16)
+            # pixel_values = pixel_values.to(torch.bfloat16)
             image_embeds = self.vit(pixel_values, image_grid_thw)
 
             # ViT may be deployed on different GPUs from those used by LLMs, due to auto-mapping of accelerate.
